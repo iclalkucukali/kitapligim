@@ -82,7 +82,15 @@ svg.art{width:92px;height:108px;margin:0 2px}
 .shelf{overflow:hidden}main{overflow-x:hidden}
 .it.capraz{padding-left:44px}.it.capraz>.sp{transform:rotate(-11deg);transform-origin:0 100%}
 #res{flex-wrap:wrap!important}#res button{text-align:left;width:100%}
-</style></head><body>
+</style>
+<meta name="theme-color" content="#6d3fc4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kitaplığım">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient><radialGradient id="orb" cx=".35" cy=".3"><stop offset="0" stop-color="#eafcff"/><stop offset=".4" stop-color="#5fb8e8"/><stop offset="1" stop-color="#241a5c"/></radialGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffd257" stop-opacity=".7"/><stop offset="1" stop-color="#ffd257" stop-opacity="0"/></radialGradient></defs></svg><header><h1>Kitaplığım</h1><button id="snd" aria-pressed="false">🌿 Sesi aç</button><button class="main" id="add" disabled>Kitap ekle</button><div class="bar" id="tabs" style="width:100%"></div></header>
 <main id="main">Kitaplık yükleniyor…</main><dialog id="dlg"></dialog><div id="msg"></div>
 <script>
@@ -231,4 +239,14 @@ const noise=(type,freq,vol)=>{const s=ac.createBufferSource(),f=ac.createBiquadF
 const wind=noise('lowpass',500,.25);noise('highpass',900,.12);const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.09;lg.gain.value=.12;l.connect(lg).connect(wind.gain);l.start();
 const bird=()=>{const base=2200+Math.random()*1800;for(let i=0;i<2+Math.random()*4;i++){const t=ac.currentTime+i*.16,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*1.35,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.11);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.12)}chirp=setTimeout(bird,1500+Math.random()*4000)};bird();return ac}
 $('#snd').onclick=e=>{if(audio){clearTimeout(chirp);audio.close();audio=null}else audio=nature();e.target.textContent=audio?'🌿 Sesi kapat':'🌿 Sesi aç';e.target.setAttribute('aria-pressed',!!audio)};
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch((error) => {
+      console.warn("Kitaplığım çevrimdışı desteği etkinleştirilemedi:", error);
+    });
+  });
+}
+</script>
+</body></html>
