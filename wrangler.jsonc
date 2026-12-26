@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kitapligim",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  }
+}
